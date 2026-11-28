@@ -5,19 +5,6 @@
 :root {
   --header-height: 3.5rem;
 
-  /*========== Colors ==========*/
-  /*Color mode HSL(hue, saturation, lightness)*/
-  /* 
-      Change favorite color
-      Default: hsl(162, 100%, 40%)
-      Orange: hsl(14, 100%, 65%) - Blue: hsl(210, 100%, 70%)
-      Pink: hsl(356, 100%, 75%) - Purple: hsl(250, 100%, 75%)
-
-      For more colors visit: https://colors.dopely.top/color-pedia
-      -> Choose any color 
-      -> click on tab (Color Conversion)
-      -> Copy the color mode (HSL)
-  */
 
   --hue: 162;
   --first-color: hsl(var(--hue), 100%, 40%);
@@ -48,7 +35,10 @@
   --z-tooltip: 10;
   --z-fixed: 100;
 }
-
+.container {
+  max-width: 1120px;
+  margin-inline: 1.5rem;
+}
 /*========== Responsive typography ==========*/
 @media screen and (min-width: 1152px) {
   :root {
@@ -72,6 +62,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--body-color);
+  color: var(--text-color);
+  overflow-x: hidden;
 }
 
 input,
@@ -82,10 +79,7 @@ body {
   font-size: var(--normal-font-size);
 }
 
-body {
-  background-color: var(--body-color);
-  color: var(--text-color);
-}
+
 
 input,
 textarea,
@@ -126,6 +120,7 @@ svg {
 
 .section {
   padding-block: 5rem 2rem;
+  
 }
 
 .section__title, 
@@ -150,62 +145,10 @@ svg {
 }
 
 .main {
-  overflow: hidden; /* For animation ScrollReveal */
+  overflow: hidden;
 }
 
-/*=============== HEADER & NAV ===============*/
 
-
-/* Navigation for mobile devices */
-
-
-/* Show menu */
-
-
-/* Add blur to header */
-
-
-/* Active link */
-
-
-/*=============== HOME ===============*/
-
-
-/*=============== BUTTON ===============*/
-
-
-/*=============== ABOUT ===============*/
-
-
-/*=============== SKILLS ===============*/
-
-
-/*=============== SERVICES ===============*/
-
-
-/*=============== PROJECTS ===============*/
-
-
-/*=============== CONTACT ===============*/
-
-
-/*=============== FOOTER ===============*/
-
-
-/*=============== SCROLL BAR ===============*/
-
-
-/*=============== SCROLL UP ===============*/
-
-
-/* Show Scroll Up */
-
-
-/*=============== BREAKPOINTS ===============*/
-/* For small devices */
-
-
-/* For medium devices */
-
-
-/* For large devices */
+.live_demo{
+  background-color: aquamarine;
+}

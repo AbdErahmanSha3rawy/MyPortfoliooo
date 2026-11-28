@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
 <style>
 :root{
   color-scheme:dark;--hue:162;
@@ -119,6 +121,21 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 .fo p{font-size:13px}
 .up{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:14px;background:var(--first);color:var(--first-ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;transform:translateY(10px);z-index:90}
 .up.show{opacity:1;pointer-events:auto;transform:none}
+#home{padding-top:calc(140px + env(safe-area-inset-top,0px));padding-bottom:72px;position:relative;overflow:hidden}
+.pl{margin-top:auto;padding:9px 16px;border-radius:10px;background:var(--glow);border:1px solid var(--first);color:var(--first);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;width:fit-content;transition:.2s}
+.pl:hover{background:var(--first);color:var(--first-ink)}
+.chip i { font-size: 16px; line-height: 1; }
+.soc a[aria-label="GitHub"] { color: #ffffff; }
+.soc a[aria-label="LinkedIn"] { color: #0a66c2; }
+.ico i { font-size: 26px; line-height: 1; }
+.about .ico { background: var(--card2); border: 1px solid var(--line); }
+.sk .ico { background: var(--card2); border: 1px solid var(--line); }
+.sk .ico i { font-size: 22px; line-height: 1; }
+.about .ico, .svc .ico, .sk .ico { background: var(--card2); border: 1px solid var(--line); }
+.ico i { font-size: 26px; line-height: 1; }
+.tags span{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--title);font-weight:500}
+.tags span i{font-size:14px;line-height:1}
+
 @media (max-width:980px){
   .svc,.pj,.about{grid-template-columns:repeat(2,1fr)}
   .skills,.ct{grid-template-columns:1fr;gap:40px}.skills .intro{position:static}
@@ -164,7 +181,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 </svg>
 
 <header>
-  <div class="wrap nav">
+  <div  class="wrap nav">
     <a href="#home" class="logo">Abdelrahman<b>.</b></a>
     <nav><ul class="links" id="links">
       <li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
@@ -177,16 +194,16 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 <section id="home"><div class="wrap hero">
   <div>
     <h2>Hello, <span>I’m</span></h2>
-    <h1>Abdelrahman</h1>
-    <p class="role">Full-Stack Developer</p>
-    <p>I build fully responsive, end-to-end web applications with clean code and smooth user experiences. On the front end I turn Figma designs into pixel-perfect, mobile-first interfaces with React. On the back end I build scalable databases and secure APIs, tested with Postman.</p>
+    <h1 style="font-size: 30px;">Abdelrahman</h1>
+    <p class="role">Full-Stack .NET Developer</p>
+    <p>I build fully responsive, end-to-end web applications with clean code and smooth user experiences. On the front end, I turn Figma designs into pixel-perfect, mobile-first interfaces with React and TypeScript. On the back end, I engineer scalable SQL databases and secure RESTful APIs using C# and .NET, thoroughly tested with Postman.</p>
     <div class="chips">
-      <span class="chip"><svg class="i"><use href="#nx"/></svg>Next.js</span>
-      <span class="chip"><svg class="i"><use href="#re"/></svg>React</span>
-      <span class="chip"><svg class="i"><use href="#ts"/></svg>TypeScript</span>
-      <span class="chip"><svg class="i"><use href="#sv"/></svg>Node.js</span>
-      <span class="chip"><svg class="i"><use href="#db"/></svg>MongoDB</span>
-    </div>
+  <span class="chip"><i class="devicon-nextjs-plain"></i>Next.js</span>
+  <span class="chip"><i class="devicon-react-original colored"></i>React</span>
+  <span class="chip"><i class="devicon-typescript-plain colored"></i>TypeScript</span>
+  <span class="chip"><i class="devicon-dotnetcore-plain colored"></i>.NET</span>
+  <span class="chip"><i class="devicon-microsoftsqlserver-plain colored"></i>SQL Server</span>
+</div>
     <div class="cta">
       <a href="#contact" class="btn">Let’s Talk <svg class="i"><use href="#sd"/></svg></a>
       <div class="soc">
@@ -200,67 +217,172 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 
 <section id="about"><div class="wrap">
   <div class="head"><small>About me</small><h2>From design to database</h2><p>I cover the whole path of a web project, so you work with one developer from first screen to final deploy.</p></div>
-  <div class="about">
-    <div class="card"><div class="ico"><svg class="i"><use href="#ly"/></svg></div><h3>Front-End</h3><p>Figma designs become pixel-perfect, mobile-first interfaces built with React.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#sv"/></svg></div><h3>Back-End</h3><p>Scalable databases and secure APIs built with Node.js, Express, and MongoDB.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#ck"/></svg></div><h3>Tested</h3><p>Every endpoint is tested with Postman before it reaches your users.</p></div>
+ <div class="about">
+  <div class="card">
+    <div class="ico"><i class="devicon-react-original colored"></i></div>
+    <h3>Front-End</h3>
+    <p>Figma designs become pixel-perfect, mobile-first interfaces built with React.</p>
   </div>
+  <div class="card">
+    <div class="ico"><i class="devicon-dotnetcore-plain colored"></i></div>
+    <h3>Back-End</h3>
+    <p>Scalable databases and secure APIs built with C#, ASP.NET, EF Core, and SQL Server.</p>
+  </div>
+  <div class="card">
+    <div class="ico"><i class="devicon-postman-plain colored"></i></div>
+    <h3>Tested</h3>
+    <p>Every endpoint is tested with Postman before it reaches your users.</p>
+  </div>
+</div>
 </div></section>
 
 <section id="skills"><div class="wrap skills">
   <div class="intro"><small>Favorite skills</small><h2>My Skills</h2><p>The tools I use every day to design, build, and ship complete web projects.</p><a href="#projects" class="btn">See Projects <svg class="i"><use href="#ar"/></svg></a></div>
   <div>
-    <div class="grp"><h3>Frontend</h3><div class="sg">
-      <div class="sk"><div class="ico"><svg class="i"><use href="#cd"/></svg></div><div><b>HTML, CSS &amp; Tailwind</b><span>Responsive, accessible layouts</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#js"/></svg></div><div><b>JavaScript (ES6+)</b><span>Modern, modular code</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#ts"/></svg></div><div><b>TypeScript</b><span>Strongly typed code</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#re"/></svg></div><div><b>React.js</b><span>Component-based interfaces</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#nx"/></svg></div><div><b>Next.js</b><span>Full-stack React framework</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#ly"/></svg></div><div><b>Figma to Code</b><span>Pixel-accurate builds</span></div></div>
-    </div></div>
-    <div class="grp"><h3>Backend</h3><div class="sg">
-      <div class="sk"><div class="ico"><svg class="i"><use href="#sv"/></svg></div><div><b>Node.js &amp; Express.js</b><span>Fast, scalable servers</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#db"/></svg></div><div><b>MongoDB</b><span>Flexible data modeling</span></div></div>
-      <div class="sk"><div class="ico"><svg class="i"><use href="#nw"/></svg></div><div><b>REST APIs &amp; Postman</b><span>Designed and tested</span></div></div>
-    </div></div>
-    <div class="grp"><h3>Workflow</h3><div class="sg">
-      <div class="sk"><div class="ico"><svg class="i"><use href="#gt"/></svg></div><div><b>Git &amp; GitHub</b><span>Branching and version control</span></div></div>
-    </div></div>
-  </div>
+  <div class="grp"><h3>Frontend</h3><div class="sg">
+<div class="sk">
+  <div class="ico"><i class="devicon-bootstrap-plain colored"></i></div>
+  <div><b>HTML, CSS &amp; Bootstrap</b><span>Responsive, accessible layouts</span></div>
+</div>    <div class="sk"><div class="ico"><i class="devicon-javascript-plain colored"></i></div><div><b>JavaScript (ES6+)</b><span>Modern, modular code</span></div></div>
+    <div class="sk"><div class="ico"><i class="devicon-typescript-plain colored"></i></div><div><b>TypeScript</b><span>Strongly typed code</span></div></div>
+    <div class="sk"><div class="ico"><i class="devicon-react-original colored"></i></div><div><b>React.js</b><span>Component-based interfaces</span></div></div>
+    <div class="sk"><div class="ico"><i class="devicon-nextjs-plain"></i></div><div><b>Next.js</b><span>Full-stack React framework</span></div></div>
+    <div class="sk"><div class="ico"><i class="devicon-figma-plain colored"></i></div><div><b>Figma to Code</b><span>Pixel-accurate builds</span></div></div>
+  </div></div>
+
+  <div class="grp"><h3>Backend</h3><div class="sg">
+    <div class="sk"><div class="ico"><i class="devicon-csharp-plain colored"></i></div><div><b>C# &amp; ASP.NET</b><span>Robust, scalable back-end</span></div></div>
+    <div class="sk"><div class="ico"><i class="devicon-microsoftsqlserver-plain colored"></i></div><div><b>SQL Server</b><span>Relational database design</span></div></div>
+    <div class="sk"><div class="ico"><i class="devicon-postman-plain colored"></i></div><div><b>REST APIs &amp; Postman</b><span>Designed and tested</span></div></div>
+  </div></div>
+
+  <div class="grp"><h3>Workflow</h3><div class="sg">
+    <div class="sk"><div class="ico"><i class="devicon-git-plain colored"></i></div><div><b>Git &amp; GitHub</b><span>Branching and version control</span></div></div>
+  </div></div>
+</div>
 </div></section>
 
 <section id="services"><div class="wrap">
   <div class="head"><small>My services</small><h2>What I Do</h2></div>
   <div class="svc">
-    <div class="card"><div class="ico"><svg class="i"><use href="#re"/></svg></div><h3>Web Development</h3><p>Dynamic, high-performance web apps and SPAs built with React.js and modern front-end tools.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#ly"/></svg></div><h3>Figma Implementation</h3><p>UI/UX designs from Figma turned into pixel-perfect, responsive HTML, CSS, and JS.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#ph"/></svg></div><h3>Responsive Design</h3><p>Websites that look and perform well on every device, from desktop to phone.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#sv"/></svg></div><h3>Back-End Architecture</h3><p>Scalable, secure server-side applications and core logic built with Node.js.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#db"/></svg></div><h3>Database Management</h3><p>Efficient MongoDB databases designed for fast, reliable data handling.</p></div>
-    <div class="card"><div class="ico"><svg class="i"><use href="#nw"/></svg></div><h3>API Development</h3><p>Robust RESTful APIs, with every endpoint tested in Postman for smooth integration.</p></div>
-  </div>
+  <div class="card"><div class="ico"><i class="devicon-react-original colored"></i></div><h3>Web Development</h3><p>Dynamic, high-performance web apps and SPAs built with React.js and modern front-end tools.</p></div>
+  <div class="card"><div class="ico"><i class="devicon-figma-plain colored"></i></div><h3>Figma Implementation</h3><p>UI/UX designs from Figma turned into pixel-perfect, responsive HTML, CSS, and JS.</p></div>
+  <div class="card"><div class="ico"><i class="devicon-bootstrap-plain colored"></i></div><h3>Responsive Design</h3><p>Websites that look and perform well on every device, from desktop to phone.</p></div>
+  <div class="card"><div class="ico"><i class="devicon-dotnetcore-plain colored"></i></div><h3>Back-End Architecture</h3><p>Scalable, secure server-side applications and core logic built with C# and .NET.</p></div>
+  <div class="card"><div class="ico"><i class="devicon-microsoftsqlserver-plain colored"></i></div><h3>Database Management</h3><p>Efficient SQL Server databases designed for structured, reliable data handling.</p></div>
+  <div class="card"><div class="ico"><i class="devicon-postman-plain colored"></i></div><h3>API Development</h3><p>Robust RESTful APIs, with every endpoint tested in Postman for smooth integration.</p></div>
+</div>
 </div></section>
 
 <section id="projects"><div class="wrap">
   <div class="head"><small>My jobs</small><h2>Recent Projects</h2></div>
-  <div class="pj">
-    <article class="proj"><div class="art"><i style="width:22%;height:100%"></i><div style="flex:1;display:grid;gap:10px;height:100%"><i class="a" style="height:34%"></i><i></i></div></div>
-      <div class="pb"><h3>Inventory System</h3><p>Track stock, products, and movements from one clear dashboard.</p><div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div><span class="pl off">Demo coming soon</span></div></article>
-    <article class="proj"><div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/ecommerse.png" alt="E-Commerce App" onerror="this.remove()"></div>
-      <div class="pb"><h3>E-Commerce App</h3><p>A complete shopping experience with product browsing and cart.</p><div class="tags"><span>React</span><span>Responsive</span></div><a class="pl" href="https://abderahmansha3rawy.github.io/React_Project_Ecommerce/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a></div></article>
-    <article class="proj"><div class="art" style="flex-wrap:wrap;align-content:center"><i style="width:30%;height:56px"></i><i class="a" style="width:30%;height:56px"></i><i style="width:30%;height:56px"></i><i style="width:30%;height:56px"></i><i style="width:30%;height:56px"></i><i style="width:30%;height:56px"></i></div>
-      <div class="pb"><h3>Store Catalog</h3><p>A fast, searchable catalog that keeps products easy to find.</p><div class="tags"><span>JavaScript</span><span>REST API</span></div><span class="pl off">Demo coming soon</span></div></article>
-  </div>
+<div class="pj">
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/Socialvibe.PNG" alt="SocialVibe Project" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>SocialVibe Project</h3>
+      <p>A dynamic social media web app integrated with REST APIs for user </p>
+      <div class="tags">
+        <span><i class="devicon-html5-plain colored"></i> HTML</span>
+        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+      </div>
+      <a class="pl" href="https://abderahmansha3rawy.github.io/FinalProject/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/ecommerse.png" alt="E-Commerce App" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>E-Commerce App</h3>
+      <p>A complete shopping experience with product browsing and cart.</p>
+      <div class="tags">
+        <span><i class="devicon-react-original colored"></i> React</span>
+        <span><i class="devicon-css3-plain colored"></i> Responsive</span>
+      </div>
+      <a class="pl" href="https://abderahmansha3rawy.github.io/React_Project_Ecommerce/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/bootstrap.PNG" alt="Bootstrap Project" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>Bootstrap Project</h3>
+      <p>A modern, responsive agency landing page built with Bootstrap 5</p>
+      <div class="tags">
+        <span><i class="devicon-html5-plain colored"></i> HTML</span>
+        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+        <span><i class="devicon-bootstrap-plain colored"></i> Bootstrap 5</span>
+      </div>
+      <a class="pl" href="https://abderahmansha3rawy.github.io/Bootstrap_Project/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/TouristWebSite.PNG" alt="TouristWebSite" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>TouristWebSite</h3>
+      <p>Discover iconic landmarks, museums, and top travel destinations in one clean</p>
+      <div class="tags">
+        <span><i class="devicon-html5-plain colored"></i> HTML</span>
+        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+      </div>
+      <a class="pl" href="https://abderahmansha3rawy.github.io/TouristWebSite/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/todolist.PNG" alt="ToDoList" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>ToDoList</h3>
+      <p>A task management web app supporting task creation, editing, live search</p>
+      <div class="tags">
+        <span><i class="devicon-html5-plain colored"></i> HTML</span>
+        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+      </div>
+      <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/To_Do_List/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/CRUD.PNG" alt="Products Management" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>Products Management</h3>
+      <p>A full CRUD product management system with automatic price calculation</p>
+      <div class="tags">
+        <span><i class="devicon-html5-plain colored"></i> HTML</span>
+        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+      </div>
+      <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/CRUD/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="/assets/img/weather.png" alt="Weather" onerror="this.remove()"></div>
+    <div class="pb">
+      <h3>Weather</h3>
+      <p>An Arabic weather forecast web app displaying real-time temperature, wind speed, humidity</p>
+      <div class="tags">
+        <span><i class="devicon-html5-plain colored"></i> HTML</span>
+        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+      </div>
+      <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/Weather/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </article>
+</div>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <div class="head"><small>Get in touch</small><h2>Contact Me</h2><p>Have a project in mind? Send a message and I’ll get back to you.</p></div>
   <div class="ct">
-    <div class="cl">
-      <a href="mailto:abdoooeid124@gmail.com"><span class="ico"><svg class="i"><use href="#ml"/></svg></span><div><b>Email</b><span>abdoooeid124@gmail.com</span></div></a>
-      <a href="https://github.com/AbdErahmanSha3rawy" target="_blank" rel="noopener"><span class="ico"><svg class="i"><use href="#gh"/></svg></span><div><b>GitHub</b><span>AbdErahmanSha3rawy</span></div></a>
-      <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" target="_blank" rel="noopener"><span class="ico"><svg class="i"><use href="#in"/></svg></span><div><b>LinkedIn</b><span>Abdelrahman Sharawey</span></div></a>
-    </div>
+ <div class="cl">
+  <a href="mailto:abdoooeid124@gmail.com"><span class="ico" style="background:rgba(234,67,53,.15);color:#ea4335"><svg class="i"><use href="#ml"/></svg></span><div><b>Email</b><span>abdoooeid124@gmail.com</span></div></a>
+  <a href="https://github.com/AbdErahmanSha3rawy" target="_blank" rel="noopener"><span class="ico" style="background:var(--card2);color:#ffffff"><i class="devicon-github-original"></i></span><div><b>GitHub</b><span>AbdErahmanSha3rawy</span></div></a>
+  <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" target="_blank" rel="noopener"><span class="ico" style="background:rgba(10,102,194,.15)"><i class="devicon-linkedin-plain colored"></i></span><div><b>LinkedIn</b><span>Abdelrahman Sharawey</span></div></a>
+</div>
     <form id="contact-form" onsubmit="sendEmail(event)">
       <div class="two">
         <label>Your name<input type="text" name="user_name" placeholder="Enter your name" required></label>
@@ -275,7 +397,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 </main>
 
 <footer><div class="wrap fo">
-  <div><p class="logo" style="font-size:18px">Abdelrahman<b>.</b></p><p>Full-Stack Developer</p></div>
+  <div><p class="logo" style="font-size:18px">Abdelrahman<b>.</b></p><p>Full-Stack .NET Developer</p></div>
   <div class="soc">
     <a href="https://github.com/AbdErahmanSha3rawy" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
     <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" aria-label="LinkedIn"><svg class="i"><use href="#in"/></svg></a>
