@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abdelrahman | Full-Stack Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
 <style>
@@ -19,15 +19,16 @@
   --font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
+html[lang="ar"]{--font:"Cairo","Poppins",system-ui,sans-serif}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   color-scheme:light;--first:hsl(var(--hue),100%,30%);--first-ink:#fff;
   --title:hsl(228,25%,12%);--text:hsl(228,10%,38%);--body:hsl(228,25%,97%);--card:#fff;--card2:hsl(228,20%,94%);--line:hsl(228,15%,86%);--glow:hsl(var(--hue) 100% 30% / .1)}}
 :root[data-theme="light"]{color-scheme:light;--first:hsl(var(--hue),100%,30%);--first-ink:#fff;--title:hsl(228,25%,12%);--text:hsl(228,10%,38%);--body:hsl(228,25%,97%);--card:#fff;--card2:hsl(228,20%,94%);--line:hsl(228,15%,86%);--glow:hsl(var(--hue) 100% 30% / .1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
-body{background:var(--body);color:var(--text);font:400 16px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--body);color:var(--text);font:400 16px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .25s,color .25s}
 a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%;display:block}
-h1,h2,h3{color:var(--title);line-height:1.2}
+h1,h2,h3{color:var(--title);line-height:1.25}
 .i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:2px solid var(--first);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin-inline:auto;padding-inline:24px}
@@ -51,10 +52,16 @@ header{position:fixed;inset:0 0 auto;z-index:100;padding-top:env(safe-area-inset
 .links{display:flex;gap:6px}
 .links a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;transition:.2s}
 .links a:hover,.links a.on{color:var(--first);background:var(--glow)}
-.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--title);place-items:center;cursor:pointer}
+.nav-btns{display:flex;align-items:center;gap:8px}
+.th-btn,.lang-btn,.burger{height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--title);place-items:center;cursor:pointer;transition:.2s;font-family:inherit;font-weight:600;font-size:13px}
+.th-btn,.burger{width:44px}
+.lang-btn{padding-inline:12px;display:grid}
+.th-btn{display:grid}
+.th-btn:hover,.lang-btn:hover{border-color:var(--first);color:var(--first)}
+.burger{display:none}
 /* hero */
-#home{padding-top:calc(140px + env(safe-area-inset-top,0px));padding-bottom:72px;position:relative}
-#home::before{content:"";position:absolute;right:-120px;top:60px;width:520px;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+#home{padding-top:calc(140px + env(safe-area-inset-top,0px));padding-bottom:72px;position:relative;overflow:hidden}
+#home::before{content:"";position:absolute;inset-inline-end:-120px;top:60px;width:520px;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
 .hero h2{font-size:20px;font-weight:500;margin-bottom:4px}.hero h2 span,.hero h1{color:var(--first)}
 .hero h1{font-size:clamp(42px,7vw,68px);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
@@ -101,8 +108,9 @@ header{position:fixed;inset:0 0 auto;z-index:100;padding-top:env(safe-area-inset
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pb{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pb h3{font-size:18px}.pb p{font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--glow);color:var(--first);font-weight:500}
-.pl{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--first)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.pl{margin-top:auto;padding:9px 16px;border-radius:10px;background:var(--glow);border:1px solid var(--first);color:var(--first);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;width:fit-content;transition:.2s}
+.pl:hover{background:var(--first);color:var(--first-ink)}
 .pl.off{color:var(--text);font-weight:500}
 /* contact */
 .ct{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
@@ -119,22 +127,57 @@ textarea{resize:vertical;min-height:140px}
 footer{background:var(--card);border-top:1px solid var(--line);padding-block:32px}
 .fo{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .fo p{font-size:13px}
-.up{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:14px;background:var(--first);color:var(--first-ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;transform:translateY(10px);z-index:90}
+.up{position:fixed;inset-inline-end:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:14px;background:var(--first);color:var(--first-ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;transform:translateY(10px);z-index:90}
 .up.show{opacity:1;pointer-events:auto;transform:none}
-#home{padding-top:calc(140px + env(safe-area-inset-top,0px));padding-bottom:72px;position:relative;overflow:hidden}
-.pl{margin-top:auto;padding:9px 16px;border-radius:10px;background:var(--glow);border:1px solid var(--first);color:var(--first);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;width:fit-content;transition:.2s}
-.pl:hover{background:var(--first);color:var(--first-ink)}
+
+/* Devicon & Custom Icon Styles */
 .chip i { font-size: 16px; line-height: 1; }
 .soc a[aria-label="GitHub"] { color: #ffffff; }
 .soc a[aria-label="LinkedIn"] { color: #0a66c2; }
-.ico i { font-size: 26px; line-height: 1; }
-.about .ico { background: var(--card2); border: 1px solid var(--line); }
-.sk .ico { background: var(--card2); border: 1px solid var(--line); }
-.sk .ico i { font-size: 22px; line-height: 1; }
 .about .ico, .svc .ico, .sk .ico { background: var(--card2); border: 1px solid var(--line); }
 .ico i { font-size: 26px; line-height: 1; }
+.sk .ico i { font-size: 22px; line-height: 1; }
 .tags span{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--title);font-weight:500}
 .tags span i{font-size:14px;line-height:1}
+
+/* Light Mode Adjustments for White Icons */
+:root[data-theme="light"] .soc a[aria-label="GitHub"],
+:root[data-theme="light"] .devicon-nextjs-plain,
+:root[data-theme="light"] .devicon-github-original { color: #111111 !important; }
+:root[data-theme="light"] .cl a .ico:has(.devicon-github-original) { background: var(--card2) !important; }
+
+/* RTL Arrow Flip */
+html[dir="rtl"] .pl svg,
+html[dir="rtl"] .intro .btn svg { transform: scaleX(-1); }
+
+/* Scroll Reveal Animation */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* توهج منور هادي في الحالة العادية */
+.card, .sk, .proj, .cl a, form {
+  box-shadow: 0 0 18px -4px hsl(var(--hue) 100% 45% / 0.16), 0 10px 24px -6px rgba(72, 82, 75, 0.37);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* زيادة الإضاءة وقت مرور الماوس */
+.card:hover, .sk:hover, .proj:hover, .cl a:hover {
+  box-shadow: 0 0 28px -2px hsl(var(--hue) 100% 45% / 0.35), 0 16px 32px -6px rgba(0, 0, 0, 0.7);
+}
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .sk,
+:root[data-theme="light"] .proj,
+:root[data-theme="light"] .cl a,
+:root[data-theme="light"] form {
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.08);
+}
 
 @media (max-width:980px){
   .svc,.pj,.about{grid-template-columns:repeat(2,1fr)}
@@ -152,7 +195,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
   .wrap{padding-inline:18px}.svc,.pj,.about,.sg,.two{grid-template-columns:1fr}
   .cta .btn{width:100%;justify-content:center}form{padding:20px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -160,52 +203,50 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 <symbol id="gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></symbol>
 <symbol id="in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
 <symbol id="ml" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-<symbol id="cd" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
-<symbol id="js" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></symbol>
-<symbol id="re" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
-<symbol id="sv" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
-<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
-<symbol id="nw" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2"/></symbol>
-<symbol id="ly" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
-<symbol id="ph" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
-<symbol id="gt" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
-<symbol id="wd" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
 <symbol id="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
 <symbol id="mn" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 <symbol id="sd" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
-<symbol id="ck" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3"/></symbol>
-<symbol id="nx" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.18 13.62L6.5 8.38h1.8v7.24h-1.5v-4.94l4.62 5.86c.2.2.42.38.66.52v-1.44zm4.68-.08V8.38h1.5v7.16h-1.5z"/></symbol>
-<symbol id="ts" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm10.7 10.2c-.5-.4-1.2-.7-1.8-.7-.6 0-1 .2-1 .6 0 .4.4.5 1 .6l1 .2c1.3.3 2 .9 2 1.9 0 1.3-1.1 2.2-2.6 2.2-1.3 0-2.3-.5-2.8-1.4l1.2-.9c.4.6 1 .9 1.6.9.7 0 1.2-.3 1.2-.7 0-.4-.4-.6-1.1-.7l-1-.2c-1.3-.3-1.9-.9-1.9-1.8 0-1.2 1-2.1 2.5-2.1 1.2 0 2.1.4 2.6 1.1l-1.1 1zM9 11H5v1.5h2.4v6.5H9v-6.5h2.5V11H9z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 </svg>
 
 <header>
-  <div  class="wrap nav">
-    <a href="#home" class="logo">Abdelrahman<b>.</b></a>
+  <div class="wrap nav">
+    <a href="#home" class="logo" data-i18n="logo">Abdelrahman<b>.</b></a>
     <nav><ul class="links" id="links">
-      <li><a href="#home" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#home" class="on" data-i18n="nav_home">Home</a></li>
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
     </ul></nav>
-    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><svg class="i"><use href="#mn"/></svg></button>
+    <div class="nav-btns">
+      <button class="lang-btn" id="lang-btn" aria-label="Switch language">AR</button>
+      <button class="th-btn" id="theme-btn" aria-label="Toggle theme"><svg class="i"><use href="#sun"/></svg></button>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><svg class="i"><use href="#mn"/></svg></button>
+    </div>
   </div>
 </header>
 
 <main>
 <section id="home"><div class="wrap hero">
   <div>
-    <h2>Hello, <span>I’m</span></h2>
-    <h1 style="font-size: 30px;">Abdelrahman</h1>
-    <p class="role">Full-Stack .NET Developer</p>
-    <p>I build fully responsive, end-to-end web applications with clean code and smooth user experiences. On the front end, I turn Figma designs into pixel-perfect, mobile-first interfaces with React and TypeScript. On the back end, I engineer scalable SQL databases and secure RESTful APIs using C# and .NET, thoroughly tested with Postman.</p>
-    <div class="chips">
-  <span class="chip"><i class="devicon-nextjs-plain"></i>Next.js</span>
-  <span class="chip"><i class="devicon-react-original colored"></i>React</span>
-  <span class="chip"><i class="devicon-typescript-plain colored"></i>TypeScript</span>
-  <span class="chip"><i class="devicon-dotnetcore-plain colored"></i>.NET</span>
-  <span class="chip"><i class="devicon-microsoftsqlserver-plain colored"></i>SQL Server</span>
-</div>
+    <h2 data-i18n="hero_hi">Hello, <span>I’m</span></h2>
+    <h1 style="font-size: 30px;" data-i18n="hero_name">Abdelrahman</h1>
+    <p class="role" data-i18n="hero_role">Full-Stack .NET Developer</p>
+    <p data-i18n="hero_desc">I build fully responsive, end-to-end web applications with clean code and smooth user experiences. On the front end, I turn Figma designs into pixel-perfect, mobile-first interfaces with React and TypeScript. On the back end, I engineer scalable SQL databases and secure RESTful APIs using C# and .NET, thoroughly tested with Postman.</p>
+    <div class="chips" dir="ltr">
+      <span class="chip"><i class="devicon-nextjs-plain"></i>Next.js</span>
+      <span class="chip"><i class="devicon-react-original colored"></i>React</span>
+      <span class="chip"><i class="devicon-typescript-plain colored"></i>TypeScript</span>
+      <span class="chip"><i class="devicon-dotnetcore-plain colored"></i>.NET</span>
+      <span class="chip"><i class="devicon-microsoftsqlserver-plain colored"></i>SQL Server</span>
+    </div>
     <div class="cta">
-      <a href="#contact" class="btn">Let’s Talk <svg class="i"><use href="#sd"/></svg></a>
+      <a href="#contact" class="btn" data-i18n="hero_cta">Let’s Talk <svg class="i"><use href="#sd"/></svg></a>
       <div class="soc">
         <a href="https://github.com/AbdErahmanSha3rawy" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
         <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#in"/></svg></a>
@@ -216,188 +257,202 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 </div></section>
 
 <section id="about"><div class="wrap">
-  <div class="head"><small>About me</small><h2>From design to database</h2><p>I cover the whole path of a web project, so you work with one developer from first screen to final deploy.</p></div>
- <div class="about">
-  <div class="card">
-    <div class="ico"><i class="devicon-react-original colored"></i></div>
-    <h3>Front-End</h3>
-    <p>Figma designs become pixel-perfect, mobile-first interfaces built with React.</p>
+  <div class="head">
+    <small data-i18n="about_sub">About me</small>
+    <h2 data-i18n="about_title">From design to database</h2>
+    <p data-i18n="about_desc">I cover the whole path of a web project, so you work with one developer from first screen to final deploy.</p>
   </div>
-  <div class="card">
-    <div class="ico"><i class="devicon-dotnetcore-plain colored"></i></div>
-    <h3>Back-End</h3>
-    <p>Scalable databases and secure APIs built with C#, ASP.NET, EF Core, and SQL Server.</p>
+  <div class="about">
+    <div class="card">
+      <div class="ico"><i class="devicon-react-original colored"></i></div>
+      <h3 data-i18n="about_c1_t">Front-End</h3>
+      <p data-i18n="about_c1_p">Figma designs become pixel-perfect, mobile-first interfaces built with React.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><i class="devicon-dotnetcore-plain colored"></i></div>
+      <h3 data-i18n="about_c2_t">Back-End</h3>
+      <p data-i18n="about_c2_p">Scalable databases and secure APIs built with C#, ASP.NET, EF Core, and SQL Server.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><i class="devicon-postman-plain colored"></i></div>
+      <h3 data-i18n="about_c3_t">Tested</h3>
+      <p data-i18n="about_c3_p">Every endpoint is tested with Postman before it reaches your users.</p>
+    </div>
   </div>
-  <div class="card">
-    <div class="ico"><i class="devicon-postman-plain colored"></i></div>
-    <h3>Tested</h3>
-    <p>Every endpoint is tested with Postman before it reaches your users.</p>
-  </div>
-</div>
 </div></section>
 
 <section id="skills"><div class="wrap skills">
-  <div class="intro"><small>Favorite skills</small><h2>My Skills</h2><p>The tools I use every day to design, build, and ship complete web projects.</p><a href="#projects" class="btn">See Projects <svg class="i"><use href="#ar"/></svg></a></div>
+  <div class="intro">
+    <small data-i18n="skills_sub">Favorite skills</small>
+    <h2 data-i18n="skills_title">My Skills</h2>
+    <p data-i18n="skills_desc">The tools I use every day to design, build, and ship complete web projects.</p>
+    <a href="#projects" class="btn" data-i18n="skills_btn">See Projects <svg class="i"><use href="#ar"/></svg></a>
+  </div>
   <div>
-  <div class="grp"><h3>Frontend</h3><div class="sg">
-<div class="sk">
-  <div class="ico"><i class="devicon-bootstrap-plain colored"></i></div>
-  <div><b>HTML, CSS &amp; Bootstrap</b><span>Responsive, accessible layouts</span></div>
-</div>    <div class="sk"><div class="ico"><i class="devicon-javascript-plain colored"></i></div><div><b>JavaScript (ES6+)</b><span>Modern, modular code</span></div></div>
-    <div class="sk"><div class="ico"><i class="devicon-typescript-plain colored"></i></div><div><b>TypeScript</b><span>Strongly typed code</span></div></div>
-    <div class="sk"><div class="ico"><i class="devicon-react-original colored"></i></div><div><b>React.js</b><span>Component-based interfaces</span></div></div>
-    <div class="sk"><div class="ico"><i class="devicon-nextjs-plain"></i></div><div><b>Next.js</b><span>Full-stack React framework</span></div></div>
-    <div class="sk"><div class="ico"><i class="devicon-figma-plain colored"></i></div><div><b>Figma to Code</b><span>Pixel-accurate builds</span></div></div>
-  </div></div>
+    <div class="grp"><h3 data-i18n="skills_g1">Frontend</h3><div class="sg">
+      <div class="sk">
+        <div class="ico"><i class="devicon-bootstrap-plain colored"></i></div>
+        <div><b>HTML, CSS &amp; Bootstrap</b><span data-i18n="sk_1">Responsive, accessible layouts</span></div>
+      </div>
+      <div class="sk"><div class="ico"><i class="devicon-javascript-plain colored"></i></div><div><b>JavaScript (ES6+)</b><span data-i18n="sk_2">Modern, modular code</span></div></div>
+      <div class="sk"><div class="ico"><i class="devicon-typescript-plain colored"></i></div><div><b>TypeScript</b><span data-i18n="sk_3">Strongly typed code</span></div></div>
+      <div class="sk"><div class="ico"><i class="devicon-react-original colored"></i></div><div><b>React.js</b><span data-i18n="sk_4">Component-based interfaces</span></div></div>
+      <div class="sk"><div class="ico"><i class="devicon-nextjs-plain"></i></div><div><b>Next.js</b><span data-i18n="sk_5">Full-stack React framework</span></div></div>
+      <div class="sk"><div class="ico"><i class="devicon-figma-plain colored"></i></div><div><b data-i18n="sk_6_t">Figma to Code</b><span data-i18n="sk_6">Pixel-accurate builds</span></div></div>
+    </div></div>
 
-  <div class="grp"><h3>Backend</h3><div class="sg">
-    <div class="sk"><div class="ico"><i class="devicon-csharp-plain colored"></i></div><div><b>C# &amp; ASP.NET</b><span>Robust, scalable back-end</span></div></div>
-    <div class="sk"><div class="ico"><i class="devicon-microsoftsqlserver-plain colored"></i></div><div><b>SQL Server</b><span>Relational database design</span></div></div>
-    <div class="sk"><div class="ico"><i class="devicon-postman-plain colored"></i></div><div><b>REST APIs &amp; Postman</b><span>Designed and tested</span></div></div>
-  </div></div>
+    <div class="grp"><h3 data-i18n="skills_g2">Backend</h3><div class="sg">
+      <div class="sk"><div class="ico"><i class="devicon-csharp-plain colored"></i></div><div><b>C# &amp; ASP.NET</b><span data-i18n="sk_7">Robust, scalable back-end</span></div></div>
+      <div class="sk"><div class="ico"><i class="devicon-microsoftsqlserver-plain colored"></i></div><div><b>SQL Server</b><span data-i18n="sk_8">Relational database design</span></div></div>
+      <div class="sk"><div class="ico"><i class="devicon-postman-plain colored"></i></div><div><b>REST APIs &amp; Postman</b><span data-i18n="sk_9">Designed and tested</span></div></div>
+    </div></div>
 
-  <div class="grp"><h3>Workflow</h3><div class="sg">
-    <div class="sk"><div class="ico"><i class="devicon-git-plain colored"></i></div><div><b>Git &amp; GitHub</b><span>Branching and version control</span></div></div>
-  </div></div>
-</div>
+    <div class="grp"><h3 data-i18n="skills_g3">Workflow</h3><div class="sg">
+      <div class="sk"><div class="ico"><i class="devicon-git-plain colored"></i></div><div><b>Git &amp; GitHub</b><span data-i18n="sk_10">Branching and version control</span></div></div>
+    </div></div>
+  </div>
 </div></section>
 
 <section id="services"><div class="wrap">
-  <div class="head"><small>My services</small><h2>What I Do</h2></div>
+  <div class="head"><small data-i18n="srv_sub">My services</small><h2 data-i18n="srv_title">What I Do</h2></div>
   <div class="svc">
-  <div class="card"><div class="ico"><i class="devicon-react-original colored"></i></div><h3>Web Development</h3><p>Dynamic, high-performance web apps and SPAs built with React.js and modern front-end tools.</p></div>
-  <div class="card"><div class="ico"><i class="devicon-figma-plain colored"></i></div><h3>Figma Implementation</h3><p>UI/UX designs from Figma turned into pixel-perfect, responsive HTML, CSS, and JS.</p></div>
-  <div class="card"><div class="ico"><i class="devicon-bootstrap-plain colored"></i></div><h3>Responsive Design</h3><p>Websites that look and perform well on every device, from desktop to phone.</p></div>
-  <div class="card"><div class="ico"><i class="devicon-dotnetcore-plain colored"></i></div><h3>Back-End Architecture</h3><p>Scalable, secure server-side applications and core logic built with C# and .NET.</p></div>
-  <div class="card"><div class="ico"><i class="devicon-microsoftsqlserver-plain colored"></i></div><h3>Database Management</h3><p>Efficient SQL Server databases designed for structured, reliable data handling.</p></div>
-  <div class="card"><div class="ico"><i class="devicon-postman-plain colored"></i></div><h3>API Development</h3><p>Robust RESTful APIs, with every endpoint tested in Postman for smooth integration.</p></div>
-</div>
+    <div class="card"><div class="ico"><i class="devicon-react-original colored"></i></div><h3 data-i18n="srv_1_t">Web Development</h3><p data-i18n="srv_1_p">Dynamic, high-performance web apps and SPAs built with React.js and modern front-end tools.</p></div>
+    <div class="card"><div class="ico"><i class="devicon-figma-plain colored"></i></div><h3 data-i18n="srv_2_t">Figma Implementation</h3><p data-i18n="srv_2_p">UI/UX designs from Figma turned into pixel-perfect, responsive HTML, CSS, and JS.</p></div>
+    <div class="card"><div class="ico"><i class="devicon-bootstrap-plain colored"></i></div><h3 data-i18n="srv_3_t">Responsive Design</h3><p data-i18n="srv_3_p">Websites that look and perform well on every device, from desktop to phone.</p></div>
+    <div class="card"><div class="ico"><i class="devicon-dotnetcore-plain colored"></i></div><h3 data-i18n="srv_4_t">Back-End Architecture</h3><p data-i18n="srv_4_p">Scalable, secure server-side applications and core logic built with C# and .NET.</p></div>
+    <div class="card"><div class="ico"><i class="devicon-microsoftsqlserver-plain colored"></i></div><h3 data-i18n="srv_5_t">Database Management</h3><p data-i18n="srv_5_p">Efficient SQL Server databases designed for structured, reliable data handling.</p></div>
+    <div class="card"><div class="ico"><i class="devicon-postman-plain colored"></i></div><h3 data-i18n="srv_6_t">API Development</h3><p data-i18n="srv_6_p">Robust RESTful APIs, with every endpoint tested in Postman for smooth integration.</p></div>
+  </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="head"><small>My jobs</small><h2>Recent Projects</h2></div>
-<div class="pj">
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/Socialvibe.PNG" alt="SocialVibe Project" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>SocialVibe Project</h3>
-      <p>A dynamic social media web app integrated with REST APIs for user </p>
-      <div class="tags">
-        <span><i class="devicon-html5-plain colored"></i> HTML</span>
-        <span><i class="devicon-css3-plain colored"></i> CSS</span>
-        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+  <div class="head"><small data-i18n="prj_sub">My jobs</small><h2 data-i18n="prj_title">Recent Projects</h2></div>
+  <div class="pj">
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/Socialvibe.PNG" alt="SocialVibe Project" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p1_t">SocialVibe Project</h3>
+        <p data-i18n="p1_p">A dynamic social media web app integrated with REST APIs for user </p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span><i class="devicon-css3-plain colored"></i> CSS</span>
+          <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+        </div>
+        <a class="pl" href="https://abderahmansha3rawy.github.io/FinalProject/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl" href="https://abderahmansha3rawy.github.io/FinalProject/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
+    </article>
 
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/ecommerse.png" alt="E-Commerce App" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>E-Commerce App</h3>
-      <p>A complete shopping experience with product browsing and cart.</p>
-      <div class="tags">
-        <span><i class="devicon-react-original colored"></i> React</span>
-        <span><i class="devicon-css3-plain colored"></i> Responsive</span>
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/ecommerse.png" alt="E-Commerce App" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p2_t">E-Commerce App</h3>
+        <p data-i18n="p2_p">A complete shopping experience with product browsing and cart.</p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-react-original colored"></i> React</span>
+          <span><i class="devicon-css3-plain colored"></i> Responsive</span>
+        </div>
+        <a class="pl" href="https://abderahmansha3rawy.github.io/React_Project_Ecommerce/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl" href="https://abderahmansha3rawy.github.io/React_Project_Ecommerce/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
+    </article>
 
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/bootstrap.PNG" alt="Bootstrap Project" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>Bootstrap Project</h3>
-      <p>A modern, responsive agency landing page built with Bootstrap 5</p>
-      <div class="tags">
-        <span><i class="devicon-html5-plain colored"></i> HTML</span>
-        <span><i class="devicon-css3-plain colored"></i> CSS</span>
-        <span><i class="devicon-bootstrap-plain colored"></i> Bootstrap 5</span>
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/bootstrap.PNG" alt="Bootstrap Project" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p3_t">Bootstrap Project</h3>
+        <p data-i18n="p3_p">A modern, responsive agency landing page built with Bootstrap 5</p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span><i class="devicon-css3-plain colored"></i> CSS</span>
+          <span><i class="devicon-bootstrap-plain colored"></i> Bootstrap 5</span>
+        </div>
+        <a class="pl" href="https://abderahmansha3rawy.github.io/Bootstrap_Project/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl" href="https://abderahmansha3rawy.github.io/Bootstrap_Project/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
+    </article>
 
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/TouristWebSite.PNG" alt="TouristWebSite" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>TouristWebSite</h3>
-      <p>Discover iconic landmarks, museums, and top travel destinations in one clean</p>
-      <div class="tags">
-        <span><i class="devicon-html5-plain colored"></i> HTML</span>
-        <span><i class="devicon-css3-plain colored"></i> CSS</span>
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/TouristWebSite.PNG" alt="TouristWebSite" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p4_t">TouristWebSite</h3>
+        <p data-i18n="p4_p">Discover iconic landmarks, museums, and top travel destinations in one clean</p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span><i class="devicon-css3-plain colored"></i> CSS</span>
+        </div>
+        <a class="pl" href="https://abderahmansha3rawy.github.io/TouristWebSite/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl" href="https://abderahmansha3rawy.github.io/TouristWebSite/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
+    </article>
 
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/todolist.PNG" alt="ToDoList" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>ToDoList</h3>
-      <p>A task management web app supporting task creation, editing, live search</p>
-      <div class="tags">
-        <span><i class="devicon-html5-plain colored"></i> HTML</span>
-        <span><i class="devicon-css3-plain colored"></i> CSS</span>
-        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/todolist.PNG" alt="ToDoList" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p5_t">ToDoList</h3>
+        <p data-i18n="p5_p">A task management web app supporting task creation, editing, live search</p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span><i class="devicon-css3-plain colored"></i> CSS</span>
+          <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+        </div>
+        <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/To_Do_List/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/To_Do_List/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
+    </article>
 
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/CRUD.PNG" alt="Products Management" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>Products Management</h3>
-      <p>A full CRUD product management system with automatic price calculation</p>
-      <div class="tags">
-        <span><i class="devicon-html5-plain colored"></i> HTML</span>
-        <span><i class="devicon-css3-plain colored"></i> CSS</span>
-        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/CRUD.PNG" alt="Products Management" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p6_t">Products Management</h3>
+        <p data-i18n="p6_p">A full CRUD product management system with automatic price calculation</p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span><i class="devicon-css3-plain colored"></i> CSS</span>
+          <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+        </div>
+        <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/CRUD/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/CRUD/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
+    </article>
 
-  <article class="proj">
-    <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/weather.png" alt="Weather" onerror="this.remove()"></div>
-    <div class="pb">
-      <h3>Weather</h3>
-      <p>An Arabic weather forecast web app displaying real-time temperature, wind speed, humidity</p>
-      <div class="tags">
-        <span><i class="devicon-html5-plain colored"></i> HTML</span>
-        <span><i class="devicon-css3-plain colored"></i> CSS</span>
-        <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+    <article class="proj">
+      <div class="art"><i style="width:28%;height:70%"></i><i class="a" style="width:28%;height:90%"></i><i style="width:28%;height:70%"></i><img src="assets/img/weather.png" alt="Weather" onerror="this.remove()"></div>
+      <div class="pb">
+        <h3 data-i18n="p7_t">Weather</h3>
+        <p data-i18n="p7_p">An Arabic weather forecast web app displaying real-time temperature, wind speed, humidity</p>
+        <div class="tags" dir="ltr">
+          <span><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span><i class="devicon-css3-plain colored"></i> CSS</span>
+          <span><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+        </div>
+        <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/Weather/" target="_blank" rel="noopener" data-i18n="view_demo">View demo <svg class="i"><use href="#ar"/></svg></a>
       </div>
-      <a class="pl live_demo" href="https://abderahmansha3rawy.github.io/Weather/" target="_blank" rel="noopener">View demo <svg class="i"><use href="#ar"/></svg></a>
-    </div>
-  </article>
-</div>
+    </article>
+  </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="head"><small>Get in touch</small><h2>Contact Me</h2><p>Have a project in mind? Send a message and I’ll get back to you.</p></div>
+  <div class="head">
+    <small data-i18n="ct_sub">Get in touch</small>
+    <h2 data-i18n="ct_title">Contact Me</h2>
+    <p data-i18n="ct_desc">Have a project in mind? Send a message and I’ll get back to you.</p>
+  </div>
   <div class="ct">
- <div class="cl">
-  <a href="mailto:abdoooeid124@gmail.com"><span class="ico" style="background:rgba(234,67,53,.15);color:#ea4335"><svg class="i"><use href="#ml"/></svg></span><div><b>Email</b><span>abdoooeid124@gmail.com</span></div></a>
-  <a href="https://github.com/AbdErahmanSha3rawy" target="_blank" rel="noopener"><span class="ico" style="background:var(--card2);color:#ffffff"><i class="devicon-github-original"></i></span><div><b>GitHub</b><span>AbdErahmanSha3rawy</span></div></a>
-  <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" target="_blank" rel="noopener"><span class="ico" style="background:rgba(10,102,194,.15)"><i class="devicon-linkedin-plain colored"></i></span><div><b>LinkedIn</b><span>Abdelrahman Sharawey</span></div></a>
-</div>
+    <div class="cl">
+      <a href="mailto:abdoooeid124@gmail.com"><span class="ico" style="background:rgba(234,67,53,.15);color:#ea4335"><svg class="i"><use href="#ml"/></svg></span><div><b data-i18n="ct_email">Email</b><span dir="ltr">abdoooeid124@gmail.com</span></div></a>
+      <a href="https://github.com/AbdErahmanSha3rawy" target="_blank" rel="noopener"><span class="ico" style="background:var(--card2);color:#ffffff"><i class="devicon-github-original"></i></span><div><b>GitHub</b><span dir="ltr">AbdErahmanSha3rawy</span></div></a>
+      <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" target="_blank" rel="noopener"><span class="ico" style="background:rgba(10,102,194,.15)"><i class="devicon-linkedin-plain colored"></i></span><div><b>LinkedIn</b><span data-i18n="ct_in_name">Abdelrahman Sharawey</span></div></a>
+    </div>
     <form id="contact-form" onsubmit="sendEmail(event)">
       <div class="two">
-        <label>Your name<input type="text" name="user_name" placeholder="Enter your name" required></label>
-        <label>Your email<input type="email" name="user_email" placeholder="Enter your email" required></label>
+        <label><span data-i18n="lbl_name">Your name</span><input type="text" name="user_name" placeholder="Enter your name" data-i18n-ph="ph_name" required></label>
+        <label><span data-i18n="lbl_email">Your email</span><input type="email" name="user_email" placeholder="Enter your email" data-i18n-ph="ph_email" required></label>
       </div>
-      <label>Message<textarea name="message" placeholder="Enter your message" required></textarea></label>
+      <label><span data-i18n="lbl_msg">Message</span><textarea name="message" placeholder="Enter your message" data-i18n-ph="ph_msg" required></textarea></label>
       <div id="st" role="status"></div>
-      <button class="btn" type="submit">Send message <svg class="i"><use href="#sd"/></svg></button>
+      <button class="btn" type="submit" data-i18n="btn_send">Send message <svg class="i"><use href="#sd"/></svg></button>
     </form>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap fo">
-  <div><p class="logo" style="font-size:18px">Abdelrahman<b>.</b></p><p>Full-Stack .NET Developer</p></div>
+  <div><p class="logo" style="font-size:18px" data-i18n="logo">Abdelrahman<b>.</b></p><p data-i18n="hero_role">Full-Stack .NET Developer</p></div>
   <div class="soc">
     <a href="https://github.com/AbdErahmanSha3rawy" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
     <a href="https://www.linkedin.com/in/abdelrahman-sharawey-390005377/" aria-label="LinkedIn"><svg class="i"><use href="#in"/></svg></a>
@@ -408,6 +463,94 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.11.0/dist/email.min.js"></script>
 <script>
+var currentLang = 'en';
+var i18n = {
+  en: {
+    logo: 'Abdelrahman<b>.</b>',
+    nav_home: 'Home', nav_about: 'About', nav_skills: 'Skills', nav_services: 'Services', nav_projects: 'Projects', nav_contact: 'Contact',
+    hero_hi: 'Hello, <span>I’m</span>',
+    hero_name: 'Abdelrahman',
+    hero_role: 'Full-Stack .NET Developer',
+    hero_desc: 'I build fully responsive, end-to-end web applications with clean code and smooth user experiences. On the front end, I turn Figma designs into pixel-perfect, mobile-first interfaces with React and TypeScript. On the back end, I engineer scalable SQL databases and secure RESTful APIs using C# and .NET, thoroughly tested with Postman.',
+    hero_cta: 'Let’s Talk <svg class="i"><use href="#sd"/></svg>',
+    about_sub: 'About me', about_title: 'From design to database', about_desc: 'I cover the whole path of a web project, so you work with one developer from first screen to final deploy.',
+    about_c1_t: 'Front-End', about_c1_p: 'Figma designs become pixel-perfect, mobile-first interfaces built with React.',
+    about_c2_t: 'Back-End', about_c2_p: 'Scalable databases and secure APIs built with C#, ASP.NET, EF Core, and SQL Server.',
+    about_c3_t: 'Tested', about_c3_p: 'Every endpoint is tested with Postman before it reaches your users.',
+    skills_sub: 'Favorite skills', skills_title: 'My Skills', skills_desc: 'The tools I use every day to design, build, and ship complete web projects.',
+    skills_btn: 'See Projects <svg class="i"><use href="#ar"/></svg>',
+    skills_g1: 'Frontend', skills_g2: 'Backend', skills_g3: 'Workflow',
+    sk_1: 'Responsive, accessible layouts', sk_2: 'Modern, modular code', sk_3: 'Strongly typed code', sk_4: 'Component-based interfaces', sk_5: 'Full-stack React framework',
+    sk_6_t: 'Figma to Code', sk_6: 'Pixel-accurate builds', sk_7: 'Robust, scalable back-end', sk_8: 'Relational database design', sk_9: 'Designed and tested', sk_10: 'Branching and version control',
+    srv_sub: 'My services', srv_title: 'What I Do',
+    srv_1_t: 'Web Development', srv_1_p: 'Dynamic, high-performance web apps and SPAs built with React.js and modern front-end tools.',
+    srv_2_t: 'Figma Implementation', srv_2_p: 'UI/UX designs from Figma turned into pixel-perfect, responsive HTML, CSS, and JS.',
+    srv_3_t: 'Responsive Design', srv_3_p: 'Websites that look and perform well on every device, from desktop to phone.',
+    srv_4_t: 'Back-End Architecture', srv_4_p: 'Scalable, secure server-side applications and core logic built with C# and .NET.',
+    srv_5_t: 'Database Management', srv_5_p: 'Efficient SQL Server databases designed for structured, reliable data handling.',
+    srv_6_t: 'API Development', srv_6_p: 'Robust RESTful APIs, with every endpoint tested in Postman for smooth integration.',
+    prj_sub: 'My jobs', prj_title: 'Recent Projects',
+    p1_t: 'SocialVibe Project', p1_p: 'A dynamic social media web app integrated with REST APIs for user ',
+    p2_t: 'E-Commerce App', p2_p: 'A complete shopping experience with product browsing and cart.',
+    p3_t: 'Bootstrap Project', p3_p: 'A modern, responsive agency landing page built with Bootstrap 5',
+    p4_t: 'TouristWebSite', p4_p: 'Discover iconic landmarks, museums, and top travel destinations in one clean',
+    p5_t: 'ToDoList', p5_p: 'A task management web app supporting task creation, editing, live search',
+    p6_t: 'Products Management', p6_p: 'A full CRUD product management system with automatic price calculation',
+    p7_t: 'Weather', p7_p: 'An Arabic weather forecast web app displaying real-time temperature, wind speed, humidity',
+    view_demo: 'View demo <svg class="i"><use href="#ar"/></svg>',
+    ct_sub: 'Get in touch', ct_title: 'Contact Me', ct_desc: 'Have a project in mind? Send a message and I’ll get back to you.',
+    ct_email: 'Email', ct_in_name: 'Abdelrahman Sharawey',
+    lbl_name: 'Your name', ph_name: 'Enter your name',
+    lbl_email: 'Your email', ph_email: 'Enter your email',
+    lbl_msg: 'Message', ph_msg: 'Enter your message',
+    btn_send: 'Send message <svg class="i"><use href="#sd"/></svg>',
+    msg_sending: 'Sending…', msg_unavail: 'Email service is unavailable. Please email me directly.',
+    msg_ok: 'Message sent successfully.', msg_err: 'Something went wrong. Please try again or email me directly.'
+  },
+  ar: {
+    logo: 'عبدالرحمن<b>.</b>',
+    nav_home: 'الرئيسية', nav_about: 'نبذة عني', nav_skills: 'مهاراتي', nav_services: 'خدماتي', nav_projects: 'مشاريعي', nav_contact: 'تواصل معي',
+    hero_hi: 'أهلاً، <span>أنا</span>',
+    hero_name: 'عبدالرحمن',
+    hero_role: 'مطور ويب متكامل (Full-Stack .NET)',
+    hero_desc: 'أبني تطبيقات ويب متكاملة ومتجاوبة بالكامل بكود نظيف وتجربة استخدام سلسة. في الواجهات الأمامية، أحوّل تصميمات Figma إلى واجهات دقيقة متوافقة مع الموبايل باستخدام React و TypeScript. وفي الخلفية، أصمم قواعد بيانات SQL قابلة للتوسع وواجهات برمجة آمنة (RESTful APIs) باستخدام C# و .NET مع اختبارها بالكامل عبر Postman.',
+    hero_cta: 'تواصل معي <svg class="i"><use href="#sd"/></svg>',
+    about_sub: 'نبذة عني', about_title: 'من التصميم إلى قاعدة البيانات', about_desc: 'أغطي دورة تطوير مشروع الويب بالكامل، لتتعامل مع مطور واحد من أول شاشة حتى الإطلاق النهائي.',
+    about_c1_t: 'تطوير الواجهات (Front-End)', about_c1_p: 'تحويل تصميمات Figma إلى واجهات دقيقة ومتجاوبة مع الموبايل باستخدام React.',
+    about_c2_t: 'تطوير الخلفية (Back-End)', about_c2_p: 'قواعد بيانات قابلة للتوسع وواجهات برمجة آمنة مبنية بـ C# و ASP.NET و EF Core و SQL Server.',
+    about_c3_t: 'اختبار الجودة (Tested)', about_c3_p: 'يتم اختبار كل نقطة اتصال (Endpoint) بدقة عبر Postman قبل وصولها للمستخدمين.',
+    skills_sub: 'أبرز المهارات', skills_title: 'مهاراتي التقنية', skills_desc: 'الأدوات والتقنيات التي أستخدمها يومياً لتصميم وبناء وإطلاق مشاريع ويب متكاملة.',
+    skills_btn: 'تصفح المشاريع <svg class="i"><use href="#ar"/></svg>',
+    skills_g1: 'الواجهات الأمامية (Frontend)', skills_g2: 'البرمجة الخلفية (Backend)', skills_g3: 'سير العمل (Workflow)',
+    sk_1: 'تصميمات متجاوبة وسهلة الوصول', sk_2: 'كود حديث ومنظم', sk_3: 'كود آمن بأنواع بيانات محددة', sk_4: 'واجهات مبنية على المكونات', sk_5: 'إطار عمل متكامل لـ React',
+    sk_6_t: 'تحويل Figma إلى كود', sk_6: 'تنفيذ مطابق للتصميم بدقة', sk_7: 'خلفية برمجية قوية وقابلة للتوسع', sk_8: 'تصميم قواعد البيانات العلائقية', sk_9: 'تصميم واختبار الـ APIs', sk_10: 'إدارة الإصدارات والعمل الجماعي',
+    srv_sub: 'خدماتي', srv_title: 'ماذا أقدم',
+    srv_1_t: 'تطوير تطبيقات الويب', srv_1_p: 'تطبيقات ويب ديناميكية وعالية الأداء (SPAs) مبنية باستخدام React.js وأحدث أدوات الواجهات.',
+    srv_2_t: 'تنفيذ تصميمات Figma', srv_2_p: 'تحويل تصميمات UI/UX من Figma إلى كود HTML و CSS و JS متجاوب ومطابق للتصميم.',
+    srv_3_t: 'تصميم متجاوب (Responsive)', srv_3_p: 'مواقع تعمل وتظهر بأفضل شكل على جميع الشاشات من الكمبيوتر وحتى الهاتف.',
+    srv_4_t: 'هندسة البرمجيات الخلفية', srv_4_p: 'تطبيقات خادم آمنة وقابلة للتوسع ومنطق برمجي متكامل باستخدام C# و .NET.',
+    srv_5_t: 'إدارة قواعد البيانات', srv_5_p: 'تصميم قواعد بيانات SQL Server فعّالة لتخزين البيانات وتنظيمها بموثوقية عالية.',
+    srv_6_t: 'تطوير واجهات البرمجة (APIs)', srv_6_p: 'بناء RESTful APIs قوية مع اختبار كل مسار في Postman لضمان تكامل سلس.',
+    prj_sub: 'أعمالي', prj_title: 'أحدث المشاريع',
+    p1_t: 'منصة SocialVibe الاجتماعية', p1_p: 'تطبيق تواصل اجتماعي ديناميكي متكامل مع REST APIs لإدارة حسابات المستخدمين والتفاعل.',
+    p2_t: 'متجر إلكتروني (E-Commerce)', p2_p: 'تجربة تسوق متكاملة تشمل تصفح المنتجات وإدارة سلة المشتريات.',
+    p3_t: 'موقع وكالة (Bootstrap)', p3_p: 'صفحة هبوط عصرية ومتجاوبة لشركة مبنية باستخدام Bootstrap 5.',
+    p4_t: 'موقع سياحي (TouristWebSite)', p4_p: 'استكشف أشهر المعالم السياحية والمتاحف وأفضل الوجهات في واجهة نظيفة.',
+    p5_t: 'تطبيق إدارة المهام (ToDoList)', p5_p: 'تطبيق لإدارة المهام اليومية يدعم الإضافة والتعديل والبحث الفوري.',
+    p6_t: 'نظام إدارة المنتجات (CRUD)', p6_p: 'نظام متكامل لإدارة المنتجات مع حساب الأسعار والخصومات تلقائياً.',
+    p7_t: 'تطبيق الطقس (Weather)', p7_p: 'تطبيق عربي لعرض حالة الطقس ودرجات الحرارة وسرعة الرياح والرطوبة لحظياً.',
+    view_demo: 'معاينة المشروع <svg class="i"><use href="#ar"/></svg>',
+    ct_sub: 'تواصل معي', ct_title: 'راسلني', ct_desc: 'لديك فكرة مشروع؟ أرسل لي رسالة وسأرد عليك في أقرب وقت.',
+    ct_email: 'البريد الإلكتروني', ct_in_name: 'عبدالرحمن شعراوي',
+    lbl_name: 'الاسم', ph_name: 'أدخل اسمك',
+    lbl_email: 'البريد الإلكتروني', ph_email: 'أدخل بريدك الإلكتروني',
+    lbl_msg: 'الرسالة', ph_msg: 'اكتب رسالتك هنا',
+    btn_send: 'إرسال الرسالة <svg class="i"><use href="#sd"/></svg>',
+    msg_sending: 'جاري الإرسال…', msg_unavail: 'خدمة الإرسال غير متاحة حالياً، يرجى مراسلتي عبر البريد مباشرة.',
+    msg_ok: 'تم إرسال رسالتك بنجاح.', msg_err: 'حدث خطأ ما، حاول مرة أخرى أو راسلني عبر البريد مباشرة.'
+  }
+};
+
 (function(){
   var l=document.getElementById('links'),b=document.getElementById('burger');
   function set(o){l.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.innerHTML='<svg class="i"><use href="#'+(o?'x':'mn')+'"/></svg>'}
@@ -415,18 +558,85 @@ footer{background:var(--card);border-top:1px solid var(--line);padding-block:32p
   l.querySelectorAll('a').forEach(function(a){a.onclick=function(){set(false)}});
   var up=document.getElementById('up');
   addEventListener('scroll',function(){up.classList.toggle('show',scrollY>500)},{passive:true});
+
   var ls=[].slice.call(l.querySelectorAll('a'));
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)});
+
+  // Scroll Reveal Animation (Two-Way)
+  var targets = document.querySelectorAll('.head, .skills .intro, .card, .sk, .proj, .cl a, form');
+  targets.forEach(function(el, i) {
+    el.dataset.delay = ((i % 3) * 0.08) + 's';
+    el.classList.add('rv');
+  });
+
+  var rev = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = entry.target.dataset.delay;
+        entry.target.classList.add('in');
+      } else {
+        entry.target.style.transitionDelay = '0s';
+        entry.target.classList.remove('in');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  targets.forEach(function(el) { rev.observe(el); });
+
+  // Dark / Light Mode Toggle
+  var tBtn = document.getElementById('theme-btn');
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    tBtn.innerHTML = '<svg class="i"><use href="#' + (theme === 'light' ? 'moon' : 'sun') + '"/></svg>';
+  }
+
+  applyTheme(savedTheme);
+  tBtn.onclick = function() {
+    applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  };
+
+  // Language Toggle (AR / EN)
+  var lBtn = document.getElementById('lang-btn');
+  var savedLang = localStorage.getItem('lang') || 'en';
+
+  function applyLang(lang) {
+    currentLang = lang;
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    localStorage.setItem('lang', lang);
+    lBtn.textContent = lang === 'ar' ? 'EN' : 'AR';
+    document.title = lang === 'ar' ? 'عبدالرحمن | مطور ويب متكامل' : 'Abdelrahman | Full-Stack Developer';
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-ph');
+      if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+    });
+  }
+
+  applyLang(savedLang);
+  lBtn.onclick = function() {
+    applyLang(currentLang === 'en' ? 'ar' : 'en');
+  };
+
   try{emailjs.init("88t01KORyVUx0u13E")}catch(e){}
 })();
+
 function sendEmail(ev){
   ev.preventDefault();
-  var st=document.getElementById('st');st.style.color='';st.textContent='Sending…';
-  if(!window.emailjs){st.textContent='Email service is unavailable. Please email me directly.';return}
+  var st=document.getElementById('st');st.style.color='';st.textContent=i18n[currentLang].msg_sending;
+  if(!window.emailjs){st.textContent=i18n[currentLang].msg_unavail;return}
   emailjs.sendForm("service_sojtjqn","template_cpr9xt7","#contact-form").then(function(){
-    st.style.color='var(--first)';st.textContent='Message sent successfully.';document.getElementById('contact-form').reset();
-  },function(){st.style.color='#ff6b6b';st.textContent='Something went wrong. Please try again or email me directly.'});
+    st.style.color='var(--first)';st.textContent=i18n[currentLang].msg_ok;document.getElementById('contact-form').reset();
+  },function(){st.style.color='#ff6b6b';st.textContent=i18n[currentLang].msg_err});
 }
 </script>
 </body>
